@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>AGATHA — Jasa Ambilin Pet Paling Atas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ===== RESET & GLOBAL ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a1a;
+      color: #f0edff;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, #2a1a4a 0%, #0e0b1f 60%, #05040c 100%);
+      z-index: -2;
+    }
+    .particle {
+      position: fixed; border-radius: 50%; background: rgba(180, 130, 255, 0.25);
+      box-shadow: 0 0 25px rgba(160, 100, 255, 0.7); pointer-events: none; z-index: -1;
+      animation: floatParticle 18s infinite alternate ease-in-out;
+    }
+    @keyframes floatParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      100% { transform: translate(40px, -30px) scale(1.4); opacity: 0.8; }
+    }
+    /* ===== UTILITY ===== */
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.2rem; }
+    .glass {
+      background: rgba(25, 20, 45, 0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(150, 120, 255, 0.18); border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(140, 100, 255, 0.08) inset;
+    }
+    .glow-text { text-shadow: 0 0 12px rgba(150, 100, 255, 0.7), 0 0 30px rgba(100, 60, 200, 0.3); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0.8rem 1.6rem; border-radius: 60px; font-weight: 600; font-size: 0.95rem;
+      border: none; cursor: pointer; transition: all 0.25s ease; text-decoration: none; line-height: 1.2;
+      background: linear-gradient(135deg, #7a4dff, #b57aff); color: #fff;
+      box-shadow: 0 0 18px rgba(130, 80, 255, 0.5); border: 1px solid rgba(200, 170, 255, 0.3);
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 0 28px rgba(150, 100, 255, 0.8); }
+    .btn:active { transform: scale(0.98); }
+    .btn-outline { background: transparent; border: 1.5px solid rgba(170, 140, 255, 0.6); box-shadow: none; }
+    .btn-outline:hover { background: rgba(130, 80, 255, 0.2); }
+    .btn:disabled { opacity: 0.5; pointer-events: none; filter: grayscale(0.5); }
+    .section-title {
+      font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 2rem; text-align: center;
+      background: linear-gradient(to right, #e0d0ff, #a080ff, #c0b0ff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    /* ===== SCROLL REVEAL ===== */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; will-change: opacity, transform; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* ===== HEADER ===== */
+    header {
+      position: sticky; top: 0; z-index: 100; background: rgba(10, 8, 25, 0.75);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(140, 100, 255, 0.15); padding: 0.7rem 0;
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .logo { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo .brand {
+      font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em;
+      background: linear-gradient(to right, #d9c8ff, #a070ff, #c0a0ff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .logo .slogan { font-size: 0.6rem; letter-spacing: 0.3em; font-weight: 500; color: #a090c0; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 0.5rem 1.2rem; flex-wrap: wrap; }
+    .nav-links a { color: #ddd6ff; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; padding: 0.3rem 0; }
+    .nav-links a:hover { color: #c0a0ff; text-shadow: 0 0 16px rgba(160, 120, 255, 0.8); }
+    .tiktok-icon { font-size: 1.4rem; color: #ddd6ff; transition: all 0.25s; }
+    .tiktok-icon:hover { color: #b57aff; text-shadow: 0 0 20px #b57aff; transform: scale(1.12); }
+    /* ===== STATUS PELAYANAN ===== */
+    .status-bar {
+      display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+      padding: 0.9rem 1.2rem; margin: 1.5rem auto 0; max-width: 450px;
+      background: rgba(20, 15, 40, 0.8); backdrop-filter: blur(8px); border-radius: 60px;
+      border: 1px solid rgba(170, 130, 255, 0.3); font-weight: 600; font-size: 1rem;
+      box-shadow: 0 0 30px rgba(100, 60, 200, 0.25);
+    }
+    .status-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+    .status-text { letter-spacing: 0.02em; }
+    /* ===== PROMO & COUNTDOWN ===== */
+    .promo-card {
+      padding: 1.8rem 1.5rem; border-radius: 28px;
+      background: linear-gradient(145deg, rgba(50, 25, 100, 0.8), rgba(20, 12, 45, 0.9));
+      border: 1px solid rgba(190, 150, 255, 0.4); box-shadow: 0 0 40px rgba(100, 50, 200, 0.3);
+      text-align: center; margin: 2rem 0;
+    }
+    .promo-card h3 { font-size: 1.5rem; font-weight: 800; color: #e8d8ff; margin-bottom: 0.4rem; }
+    .promo-card p { color: #c8b8f0; font-size: 0.95rem; margin-bottom: 1.2rem; }
+    .countdown-wrap { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+    .countdown-box { background: rgba(0, 0, 0, 0.45); border-radius: 16px; padding: 0.6rem 0.9rem; min-width: 65px; border: 1px solid rgba(180, 130, 255, 0.4); }
+    .countdown-box .num { font-size: 1.6rem; font-weight: 800; color: #d8c0ff; line-height: 1.1; }
+    .countdown-box .label { font-size: 0.65rem; color: #a090c8; text-transform: uppercase; letter-spacing: 0.04em; }
+    /* ===== PAKET CARDS ===== */
+    .grid-paket { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.2rem; margin: 2rem 0 1rem; }
+    .paket-card {
+      padding: 1.6rem 1rem 1.4rem; border-radius: 28px; background: rgba(22, 16, 42, 0.7);
+      backdrop-filter: blur(10px); border: 1px solid rgba(160, 120, 255, 0.25);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6); text-align: center;
+      transition: all 0.3s ease; position: relative; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between; min-height: 240px;
+    }
+    .paket-card:hover { transform: translateY(-6px); border-color: rgba(200, 160, 255, 0.6); box-shadow: 0 20px 40px rgba(80, 40, 180, 0.5); }
+    .paket-card .durasi { font-size: 1.5rem; font-weight: 800; color: #e8e0ff; margin-bottom: 0.2rem; }
+    .paket-card .harga { font-size: 1.3rem; font-weight: 700; color: #b59aff; margin: 0.6rem 0 1.2rem; }
+    .best-seller-label {
+      position: absolute; top: -10px; right: 12px; background: linear-gradient(135deg, #ffb347, #ff8a00);
+      padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.65rem; font-weight: 800;
+      color: #1a0033; box-shadow: 0 0 20px #ffb347cc; animation: pulseLabel 1.8s infinite alternate;
+      border: 1px solid #ffe0a0; display: none;
+    }
+    .best-seller-label.active { display: inline-block; }
+    @keyframes pulseLabel { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
+    /* ===== INFORMASI ===== */
+    .ketentuan-box {
+      padding: 1.8rem; margin: 2rem 0; border-radius: 28px; background: rgba(18, 14, 36, 0.7);
+      backdrop-filter: blur(8px); border: 1px solid rgba(160, 120, 255, 0.25);
+      font-size: 0.95rem; line-height: 1.7; color: #d8d0f0;
+    }
+    .ketentuan-box p { margin-bottom: 0.8rem; }
+    /* ===== TESTIMONI ===== */
+    .testimoni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin: 1.5rem 0; }
+    .testimoni-card {
+      padding: 1.3rem 1.2rem; border-radius: 22px; background: rgba(24, 18, 46, 0.7);
+      backdrop-filter: blur(8px); border: 1px solid rgba(150, 110, 255, 0.2); transition: all 0.25s;
+    }
+    .testimoni-card:hover { border-color: rgba(190, 150, 255, 0.5); }
+    .testimoni-card .nama { font-weight: 700; font-size: 1rem; color: #e4dcff; display: flex; justify-content: space-between; align-items: center; }
+    .testimoni-card .rating { color: #ffb347; letter-spacing: 2px; font-size: 0.9rem; }
+    .testimoni-card .ulasan { font-size: 0.9rem; color: #c0b8d8; margin: 0.6rem 0; line-height: 1.5; font-style: italic; }
+    .testimoni-card .tanggal { font-size: 0.7rem; color: #9088b0; text-align: right; }
+    /* ===== FAQ ===== */
+    .faq-item { margin-bottom: 0.8rem; border-radius: 18px; overflow: hidden; background: rgba(20, 15, 38, 0.65); border: 1px solid rgba(140, 100, 255, 0.18); }
+    .faq-question { padding: 1.1rem 1.3rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: #e0d8ff; transition: background 0.2s; user-select: none; }
+    .faq-question:hover { background: rgba(80, 50, 150, 0.25); }
+    .faq-question i { transition: transform 0.3s; font-size: 0.8rem; color: #b090ff; }
+    .faq-item.active .faq-question i { transform: rotate(180deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s; padding: 0 1.3rem; color: #bcb4d8; font-size: 0.92rem; line-height: 1.6; }
+    .faq-item.active .faq-answer { max-height: 200px; padding: 0 1.3rem 1.2rem; }
+    /* ===== MODAL & OVERLAY ===== */
+    .overlay { position: fixed; inset: 0; background: rgba(5, 3, 15, 0.8); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 1.2rem; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+    .overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-content {
+      max-width: 480px; width: 100%; padding: 1.8rem 1.5rem; border-radius: 32px; background: #18122e;
+      border: 1px solid rgba(180, 130, 255, 0.4); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+      transform: scale(0.92); transition: transform 0.3s ease; max-height: 90vh; overflow-y: auto;
+    }
+    .overlay.active .modal-content { transform: scale(1); }
+    .modal-content h3 { font-size: 1.5rem; font-weight: 800; color: #e0d0ff; margin-bottom: 1rem; text-align: center; }
+    .modal-detail { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(150, 110, 255, 0.15); font-size: 0.95rem; }
+    .modal-detail .label { color: #a098c0; }
+    .modal-detail .value { font-weight: 700; color: #e0d8ff; }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 0.7rem; margin: 1.2rem 0 1.5rem; font-size: 0.88rem; color: #c8c0e0; }
+    .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #a070ff; margin-top: 2px; flex-shrink: 0; }
+    .modal-actions { display: flex; gap: 0.8rem; justify-content: flex-end; }
+    /* ===== DASHBOARD ===== */
+    .input-group { margin-bottom: 1rem; }
+    .input-group label { display: block; font-size: 0.8rem; color: #a098c0; margin-bottom: 0.3rem; }
+    .input-group input, .input-group select, .input-group textarea {
+      width: 100%; padding: 0.7rem 1rem; border-radius: 14px; border: 1px solid rgba(160, 120, 255, 0.4);
+      background: rgba(10, 8, 25, 0.7); color: #f0edff; font-family: inherit; font-size: 0.9rem; outline: none;
+    }
+    .input-group input:focus, .input-group select:focus, .input-group textarea:focus { border-color: #b57aff; box-shadow: 0 0 18px rgba(150, 100, 255, 0.4); }
+    .input-group textarea { min-height: 70px; resize: vertical; }
+    .dashboard-panel { display: none; position: fixed; inset: 0; background: rgba(8, 6, 20, 0.96); backdrop-filter: blur(14px); z-index: 500; padding: 1.5rem; overflow-y: auto; }
+    .dashboard-panel.active { display: block; }
+    .dashboard-inner { max-width: 700px; margin: 0 auto; padding: 1.5rem; background: #18122e; border-radius: 32px; border: 1px solid rgba(160, 120, 255, 0.3); }
+    .dashboard-inner h2 { font-size: 1.6rem; font-weight: 800; color: #d8c8ff; margin-bottom: 1.5rem; text-align: center; }
+    .dashboard-inner h4 { color: #b8a8e0; margin: 1.2rem 0 0.6rem; font-size: 0.95rem; border-left: 3px solid #a070ff; padding-left: 0.6rem; }
+    .dash-row { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-bottom: 1rem; }
+    .dash-row > * { flex: 1 1 140px; }
+    .testimoni-admin-item { display: flex; justify-content: space-between; align-items: center; background: rgba(30, 22, 55, 0.7); border-radius: 14px; padding: 0.6rem 1rem; margin-bottom: 0.5rem; border: 1px solid rgba(140, 100, 255, 0.2); font-size: 0.85rem; }
+    .btn-sm { padding: 0.35rem 0.9rem; font-size: 0.75rem; border-radius: 40px; }
+    .btn-danger { background: #b33a5a; box-shadow: 0 0 15px #b33a5a88; }
+    .btn-danger:hover { background: #d44a6a; }
+    /* ===== FOOTER ===== */
+    footer { margin-top: 3rem; padding: 2rem 0 1.5rem; border-top: 1px solid rgba(140, 100, 255, 0.15); text-align: center; color: #9a90b8; font-size: 0.85rem; }
+    footer .brand-footer { font-size: 1.3rem; font-weight: 800; color: #c8b0ff; letter-spacing: -0.02em; }
+    footer .slogan-footer { font-size: 0.65rem; letter-spacing: 0.2em; color: #7a70a0; margin-bottom: 0.6rem; }
+    footer a { color: #b090ff; text-decoration: none; }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .nav-wrap { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 0.4rem; }
+      .nav-links a { font-size: 0.8rem; }
+      .logo .brand { font-size: 1.4rem; }
+      .grid-paket { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+      .paket-card { min-height: 200px; padding: 1.2rem 0.7rem; }
+      .paket-card .durasi { font-size: 1.2rem; }
+      .paket-card .harga { font-size: 1.1rem; }
+      .section-title { font-size: 1.6rem; }
+      .status-bar { font-size: 0.85rem; padding: 0.6rem 1rem; }
+      .modal-content { padding: 1.4rem 1.2rem; }
+      .modal-actions { flex-direction: column; }
+      .modal-actions .btn { width: 100%; }
+    }
+    @media (max-width: 380px) { .grid-paket { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="particle" style="top:10%;left:5%;width:6px;height:6px;"></div>
+  <div class="particle" style="top:25%;left:85%;width:10px;height:10px;animation-delay:-5s;"></div>
+  <div class="particle" style="top:60%;left:12%;width:8px;height:8px;animation-delay:-8s;"></div>
+  <div class="particle" style="top:80%;left:70%;width:12px;height:12px;animation-delay:-3s;"></div>
+
+  <header>
+    <div class="container nav-wrap">
+      <div class="logo">
+        <span class="brand glow-text">AGATHA</span>
+        <span class="slogan">GROW A WINGS</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#paket">Paket Joki</a>
+        <a href="#informasi">Informasi</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="https://www.tiktok.com/@user198601723" target="_blank" rel="noopener" class="tiktok-icon"><i class="fab fa-tiktok"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="container" style="padding-top:2rem;">
+      <div style="text-align:center;">
+        <p style="font-size:0.8rem; letter-spacing:0.15em; color:#b0a0d0; text-transform:uppercase;">JASA AMBILIN PET PALING ATAS</p>
+        <h1 style="font-size:2.6rem; font-weight:900; margin:0.2rem 0 0.4rem; background:linear-gradient(135deg,#e8d8ff,#b080ff,#d0c0ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">AGATHA</h1>
+        <p style="color:#a090c8; max-width:500px; margin:0 auto; font-size:0.95rem;">Jasa joki ambil pet paling atas, aman, cepat, dan terpercaya. Kamu hanya perlu AFK di base, penjoki yang bekerja.</p>
+      </div>
+
+      <!-- STATUS PELAYANAN -->
+      <div class="status-bar" id="statusBar" aria-live="polite">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">🟢 Tersedia</span>
+      </div>
+      <p id="statusAnnouncement" style="text-align:center; font-size:0.85rem; color:#b0a0d0; margin-top:0.6rem; max-width:600px; margin-left:auto; margin-right:auto; font-weight: 500;"></p>
+    </section>
+
+    <!-- PROMO & COUNTDOWN -->
+    <section class="container" id="promoSection" style="margin-top:1.5rem;">
+      <div class="promo-card glass" id="promoCard" style="display:none;">
+        <h3 id="promoTitle">Promo Spesial</h3>
+        <p id="promoDesc">Deskripsi promo</p>
+        <div class="countdown-wrap" id="countdownWrap">
+          <div class="countdown-box"><div class="num" id="cdDays">00</div><div class="label">Hari</div></div>
+          <div class="countdown-box"><div class="num" id="cdHours">00</div><div class="label">Jam</div></div>
+          <div class="countdown-box"><div class="num" id="cdMins">00</div><div class="label">Menit</div></div>
+          <div class="countdown-box"><div class="num" id="cdSecs">00</div><div class="label">Detik</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAKET JOKI -->
+    <section id="paket" class="container" style="margin-top:2.5rem;">
+      <h2 class="section-title reveal">Paket Joki</h2>
+      <div class="grid-paket" id="paketGrid"></div>
+    </section>
+
+    <!-- KETENTUAN LAYANAN -->
+    <section id="informasi" class="container" style="margin-top:2.5rem;">
+      <h2 class="section-title reveal">Informasi & Ketentuan</h2>
+      <div class="ketentuan-box reveal">
+        <p><strong style="color:#c8b0ff;">Ketentuan Layanan:</strong></p>
+        <p>Jasjok ini tidak login ke akun Anda, anda hanya perlu afk saja di dalam game, sampai menit joki berakhir, karena joki ini hanya mengambil hewan/pet paling ujung.</p>
+        <p>Untuk pet adalah hoki hokian, anda bisa mendapatkan Titan pet abbsyal pet pokonya pet bagus bagus dan itu tidak akan di ambil oleh penjoki, 100% untuk anda.</p>
+        <p>Dan juga harap diam di base saat afk jangan kemana mana, agar penjoki mudah memberi hasil pet yang telah di ambil.</p>
+      </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section id="testimoni" class="container" style="margin-top:2.5rem;">
+      <h2 class="section-title reveal">Testimoni Pelanggan</h2>
+      <div class="testimoni-grid" id="testimoniGrid"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container" style="margin-top:2.5rem;">
+      <h2 class="section-title reveal">Pertanyaan Umum</h2>
+      <div id="faqList" class="reveal">
+        <div class="faq-item">
+          <div class="faq-question">Apakah penjoki perlu login akun? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Tidak. Penjoki tidak perlu login ke akun Anda. Anda hanya perlu AFK di dalam game.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Apakah pembeli harus bermain? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Pembeli cukup AFK di base, tidak perlu bermain secara aktif. Penjoki yang akan mengambil pet.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Apakah pet dijamin bagus? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Pet bersifat hoki-hokian. Anda bisa mendapatkan Titan pet, Abyssal pet, dan pet bagus lainnya. Pet yang didapat 100% milik Anda.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Bagaimana cara memesan? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Pilih paket, klik "PESAN SEKARANG", setujui ketentuan, lalu lanjutkan ke WhatsApp untuk konfirmasi.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="brand-footer">AGATHA</div>
+      <div class="slogan-footer">GROW A WINGS</div>
+      <p style="margin-bottom:0.4rem;">JASA AMBILIN PET PALING ATAS</p>
+      <p style="margin-bottom:0.6rem;">
+        <a href="https://www.tiktok.com/@user198601723" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> @user198601723</a>
+        &nbsp;|&nbsp;
+        <a href="https://wa.me/6285645388434" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> 085645388434</a>
+      </p>
+      <p style="color:#7a70a0; font-size:0.78rem;">Terima kasih sudah mempercayai jasa AGATHA.</p>
+      <p style="margin-top:0.8rem; font-size:0.7rem; color:#5a5070;">
+        <a href="#" id="ownerLoginTrigger" style="color:#5a5070; text-decoration:underline;">Owner Dashboard</a>
+        <span style="display:block; margin-top:0.3rem;">Autentikasi & penyimpanan lokal bukan keamanan sungguhan. Dashboard tidak aman untuk publik.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL KONFIRMASI PEMBELIAN -->
+  <div class="overlay" id="modalOverlay">
+    <div class="modal-content">
+      <h3>Konfirmasi Pembelian</h3>
+      <p id="modalStatusNote" style="font-size:0.8rem; text-align:center; margin-bottom:0.8rem;"></p>
+      <div class="modal-detail"><span class="label">Paket</span><span class="value" id="modalPaket">Jasa Joki 10 menit</span></div>
+      <div class="modal-detail"><span class="label">Durasi</span><span class="value" id="modalDurasi">10 menit</span></div>
+      <div class="modal-detail"><span class="label">Harga</span><span class="value" id="modalHarga">Rp5.000</span></div>
+      <div style="margin-top:1rem; padding:0.8rem; background:rgba(60,40,100,0.3); border-radius:16px; font-size:0.82rem; color:#c0b8d8; line-height:1.5;">
+        <strong style="color:#d0c0ff;">Ketentuan Layanan:</strong><br>
+        Jasjok ini tidak login ke akun Anda, anda hanya perlu afk saja di dalam game, sampai menit joki berakhir, karena joki ini hanya mengambil hewan/pet paling ujung. Untuk pet adalah hoki hokian, anda bisa mendapatkan Titan pet abbsyal pet pokonya pet bagus bagus dan itu tidak akan di ambil oleh penjoki, 100% untuk anda. Dan juga harap diam di base saat afk jangan kemana mana, agar penjoki mudah memberi hasil pet yang telah di ambil.
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="setujuCheckbox" />
+        <label for="setujuCheckbox">Saya sudah membaca dan memahami seluruh ketentuan jasa joki.</label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modalBatal">Batal</button>
+        <button class="btn" id="modalLanjut" disabled>LANJUTKAN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN OWNER -->
+  <div class="overlay" id="loginOverlay">
+    <div class="modal-content">
+      <h3>Owner Login</h3>
+      <div class="input-group">
+        <label for="loginUser">Username</label>
+        <input type="text" id="loginUser" placeholder="Masukkan username" />
+      </div>
+      <div class="input-group">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" placeholder="Masukkan password" />
+      </div>
+      <div id="loginError" style="color:#ff6b8a; font-size:0.8rem; margin-bottom:0.6rem; display:none;">Username atau password salah.</div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="loginBatal">Batal</button>
+        <button class="btn" id="loginSubmit">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD OWNER -->
+  <div class="dashboard-panel" id="dashboardPanel">
+    <div class="dashboard-inner">
+      <h2>Owner Dashboard</h2>
+      <button class="btn btn-outline btn-sm" id="dashboardLogout" style="float:right; margin-top:-2.8rem;">Logout</button>
+
+      <h4>Status Pelayanan</h4>
+      <div class="dash-row">
+        <select id="dashStatusSelect">
+          <option value="tersedia">🟢 Tersedia</option>
+          <option value="antri">🟡 Antri</option>
+          <option value="penuh">🟠 Sedang Penuh</option>
+          <option value="tutup">🔴 Tutup</option>
+        </select>
+      </div>
+      <div class="dash-row">
+        <input type="text" id="dashAnnouncement" placeholder="Pengumuman tambahan (opsional)" />
+        <button class="btn btn-sm" id="dashSaveStatus">Simpan Status</button>
+      </div>
+
+      <h4>Best Seller</h4>
+      <div class="dash-row">
+        <select id="dashBestSellerSelect">
+          <option value="">-- Tidak ada --</option>
+          <option value="10">10 menit</option>
+          <option value="20">20 menit</option>
+          <option value="30">30 menit</option>
+          <option value="40">40 menit</option>
+          <option value="50">50 menit</option>
+          <option value="60">60 menit</option>
+        </select>
+        <button class="btn btn-sm" id="dashSaveBestSeller">Terapkan</button>
+      </div>
+
+      <h4>Promo & Countdown</h4>
+      <div class="input-group">
+        <label><input type="checkbox" id="dashPromoActive" /> Aktifkan Promo</label>
+      </div>
+      <div class="input-group">
+        <label>Judul Promo</label>
+        <input type="text" id="dashPromoTitle" placeholder="Contoh: Diskon 20%" />
+      </div>
+      <div class="input-group">
+        <label>Deskripsi Promo</label>
+        <textarea id="dashPromoDesc" placeholder="Deskripsi promo..."></textarea>
+      </div>
+      <div class="input-group">
+        <label>Waktu Berakhir</label>
+        <input type="datetime-local" id="dashPromoEnd" />
+      </div>
+      <button class="btn btn-sm" id="dashSavePromo">Simpan Promo</button>
+
+      <h4>Manajemen Testimoni</h4>
+      <div class="dash-row">
+        <input type="text" id="dashTestiNama" placeholder="Nama" />
+        <input type="text" id="dashTestiUlasan" placeholder="Ulasan" />
+      </div>
+      <div class="dash-row">
+        <select id="dashTestiRating">
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+        <input type="date" id="dashTestiTanggal" />
+        <button class="btn btn-sm" id="dashTambahTesti">Tambah</button>
+      </div>
+      <div id="dashTestiList" style="margin-top:0.5rem;"></div>
+      <p style="font-size:0.7rem; color:#8a80a8; margin-top:0.8rem;">Testimoni asli dari pelanggan. Jangan membuat testimoni palsu.</p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const WA_NUMBER = '6285645388434';
+      const PAKET = [
+        { id: '10', durasi: '10 menit', menit: 10, harga: 5000, label: '10 menit', namaLayanan: 'Jasa Joki 10 menit' },
+        { id: '20', durasi: '20 menit', menit: 20, harga: 15000, label: '20 menit', namaLayanan: 'Jasa Joki 20 menit' },
+        { id: '30', durasi: '30 menit', menit: 30, harga: 25000, label: '30 menit', namaLayanan: 'Jasa Joki 30 menit' },
+        { id: '40', durasi: '40 menit', menit: 40, harga: 35000, label: '40 menit', namaLayanan: 'Jasa Joki 40 menit' },
+        { id: '50', durasi: '50 menit', menit: 50, harga: 40000, label: '50 menit', namaLayanan: 'Jasa Joki 50 menit' },
+        { id: '60', durasi: '60 menit / 1 jam', menit: 60, harga: 50000, label: '60 menit / 1 jam', namaLayanan: 'Jasa Joki 60 menit / 1 Jam' }
+      ];
+
+      let state = {
+        status: 'tersedia',
+        announcement: '',
+        bestSeller: '',
+        promoActive: false,
+        promoTitle: 'Promo Spesial',
+        promoDesc: '',
+        promoEnd: '',
+        testi: [],
+        selectedPaket: null
+      };
+
+      const STORAGE_KEY = 'agatha_data_v1';
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            state = { ...state, ...parsed };
+            if (!Array.isArray(state.testi)) state.testi = [];
+          }
+        } catch (e) { /* ignore */ }
+        if (!state.testi || state.testi.length === 0) {
+          state.testi = [
+            { id: Date.now() + 1, nama: 'Rizky', ulasan: 'Mantap, penjoki ramah dan cepat. Dapet Titan pet!', rating: 5, tanggal: '2025-01-15' },
+            { id: Date.now() + 2, nama: 'Dewi', ulasan: 'Amanah, nggak perlu login akun. Recommended!', rating: 5, tanggal: '2025-02-02' },
+            { id: Date.now() + 3, nama: 'Fajar', ulasan: 'Prosesnya cepat, hasil pet bagus. Puas!', rating: 4, tanggal: '2025-02-10' }
+          ];
+        }
+        if (!state.status) state.status = 'tersedia';
+        if (state.bestSeller === undefined) state.bestSeller = '';
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+      }
+
+      function renderPaket() {
+        const grid = document.getElementById('paketGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        PAKET.forEach(p => {
+          const isBest = state.bestSeller === p.id;
+          const div = document.createElement('div');
+          div.className = 'paket-card';
+          div.innerHTML = `
+            <div class="best-seller-label ${isBest ? 'active' : ''}">BEST SELLER</div>
+            <div>
+              <div class="durasi">${p.durasi}</div>
+              <div class="harga">Rp${p.harga.toLocaleString('id-ID')}</div>
+            </div>
+            <button class="btn pesan-btn" data-id="${p.id}" style="margin-top:0.8rem; font-size:0.85rem; padding:0.6rem 1.2rem;">PESAN SEKARANG</button>
+          `;
+          grid.appendChild(div);
+        });
+        grid.querySelectorAll('.pesan-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = e.target.dataset.id;
+            const paket = PAKET.find(p => p.id === id);
+            if (paket) bukaModalKonfirmasi(paket);
+          });
+        });
+      }
+
+      function renderTestimoni() {
+        const grid = document.getElementById('testimoniGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        if (!state.testi || state.testi.length === 0) {
+          grid.innerHTML = '<p style="color:#a090c8; text-align:center; grid-column:1/-1;">Belum ada testimoni.</p>';
+          return;
+        }
+        const sorted = [...state.testi].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+        sorted.forEach(t => {
+          const stars = '★'.repeat(t.rating) + '☆'.repeat(5 - t.rating);
+          const card = document.createElement('div');
+          card.className = 'testimoni-card';
+          card.innerHTML = `
+            <div class="nama">${escapeHtml(t.nama)} <span class="rating">${stars}</span></div>
+            <div class="ulasan">"${escapeHtml(t.ulasan)}"</div>
+            <div class="tanggal">${formatDate(t.tanggal)}</div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function escapeHtml(str) { if (!str) return ''; const div = document.createElement('div'); div.textContent = str; return div.innerHTML; }
+      function formatDate(dateStr) { if (!dateStr) return '-'; try { return new Date(dateStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return dateStr; } }
+
+      function renderStatus() {
+        const dot = document.getElementById('statusDot');
+        const text = document.getElementById('statusText');
+        const ann = document.getElementById('statusAnnouncement');
+        if (!dot || !text) return;
+
+        const map = {
+          tersedia: { color: '#4cd964', label: '🟢 Tersedia', desc: 'Pemesanan sedang dibuka. Silakan pilih paket dan pesan sekarang.' },
+          antri: { color: '#ffcc00', label: '🟡 Antri', desc: 'Pemesanan masih dibuka, namun saat ini ada antrean. Pesanan Anda akan diproses setelah antrean sebelumnya selesai.' },
+          penuh: { color: '#ff9500', label: '🟠 Sedang Penuh', desc: 'Pemesanan sedang ditutup sementara karena slot penuh. Silakan coba lagi nanti.' },
+          tutup: { color: '#ff3b30', label: '🔴 Tutup', desc: 'Pemesanan sedang ditutup. Silakan kembali lagi nanti.' }
+        };
+        const s = map[state.status] || map.tersedia;
+        dot.style.background = s.color;
+        dot.style.boxShadow = `0 0 16px ${s.color}`;
+        text.textContent = s.label;
+
+        let finalAnn = s.desc;
+        if (state.announcement) finalAnn += ' ' + state.announcement;
+        ann.textContent = finalAnn;
+
+        const disableOrder = (state.status === 'penuh' || state.status === 'tutup');
+        document.querySelectorAll('.pesan-btn').forEach(btn => {
+          btn.disabled = disableOrder;
+          btn.textContent = disableOrder ? 'PEMESANAN DITUTUP' : 'PESAN SEKARANG';
+        });
+      }
+
+      let countdownInterval = null;
+
+      function renderPromo() {
+        const card = document.getElementById('promoCard');
+        if (!card) return;
+        
+        // Cek apakah tanggal valid
+        const endDate = state.promoEnd ? new Date(state.promoEnd).getTime() : NaN;
+        
+        if (state.promoActive && !isNaN(endDate)) {
+          card.style.display = 'block';
+          document.getElementById('promoTitle').textContent = state.promoTitle || 'Promo Spesial';
+          document.getElementById('promoDesc').textContent = state.promoDesc || '';
+          startCountdown(endDate);
+        } else {
+          card.style.display = 'none';
+          if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+          }
+        }
+      }
+
+      function startCountdown(endTime) {
+        if (countdownInterval) clearInterval(countdownInterval);
+        
+        function update() {
+          const now = Date.now();
+          const diff = endTime - now;
+          if (diff <= 0) {
+            document.getElementById('cdDays').textContent = '00';
+            document.getElementById('cdHours').textContent = '00';
+            document.getElementById('cdMins').textContent = '00';
+            document.getElementById('cdSecs').textContent = '00';
+            clearInterval(countdownInterval);
+            return;
+          }
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const secs = Math.floor((diff % (1000 * 60)) / 1000);
+          document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+          document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+          document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+          document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+        }
+        update();
+        countdownInterval = setInterval(update, 1000);
+      }
+
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalPaket = document.getElementById('modalPaket');
+      const modalDurasi = document.getElementById('modalDurasi');
+      const modalHarga = document.getElementById('modalHarga');
+      const setujuCheckbox = document.getElementById('setujuCheckbox');
+      const modalLanjut = document.getElementById('modalLanjut');
+      const modalBatal = document.getElementById('modalBatal');
+      const modalStatusNote = document.getElementById('modalStatusNote');
+
+      function bukaModalKonfirmasi(paket) {
+        if (state.status === 'penuh' || state.status === 'tutup') {
+          alert('Pemesanan sedang ditutup. Silakan coba lagi nanti.');
+          return;
+        }
+
+        if (state.status === 'antri') {
+          modalStatusNote.textContent = '⚠️ Saat ini ada antrean. Pesanan Anda akan diproses setelah antrean sebelumnya selesai.';
+          modalStatusNote.style.color = '#ffcc00';
+        } else {
+          modalStatusNote.textContent = '✅ Pemesanan sedang dibuka.';
+          modalStatusNote.style.color = '#4cd964';
+        }
+
+        state.selectedPaket = paket;
+        modalPaket.textContent = paket.namaLayanan;
+        modalDurasi.textContent = paket.durasi;
+        modalHarga.textContent = 'Rp' + paket.harga.toLocaleString('id-ID');
+        setujuCheckbox.checked = false;
+        modalLanjut.disabled = true;
+        modalOverlay.classList.add('active');
+      }
+
+      function tutupModal() {
+        modalOverlay.classList.remove('active');
+        state.selectedPaket = null;
+      }
+
+      setujuCheckbox.addEventListener('change', () => { modalLanjut.disabled = !setujuCheckbox.checked; });
+      modalBatal.addEventListener('click', tutupModal);
+      modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) tutupModal(); });
+
+      modalLanjut.addEventListener('click', () => {
+        if (!state.selectedPaket || !setujuCheckbox.checked) return;
+        const p = state.selectedPaket;
+        let pesan = '';
+        if (p.menit === 10) pesan = 'order mas. Untuk jasa 10 menit, sertakan qris all payment mas.';
+        else if (p.menit === 20) pesan = 'order mas. Untuk jasa 20 menit, sertakan qris all payment mas.';
+        else if (p.menit === 30) pesan = 'order mas. Untuk jasa 30 menit, sertakan qris all payment mas.';
+        else if (p.menit === 40) pesan = 'order mas. Untuk jasa 40 menit, sertakan qris all payment mas.';
+        else if (p.menit === 50) pesan = 'order mas. Untuk jasa 50 menit, sertakan qris all payment mas.';
+        else if (p.menit === 60) pesan = 'order mas. Untuk jasa 60 menit / 1 jam, sertakan qris all payment mas.';
+        else pesan = `order mas. Untuk jasa ${p.durasi}, sertakan qris all payment mas.`;
+
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`, '_blank');
+        tutupModal();
+      });
+
+      function initFAQ() {
+        document.querySelectorAll('.faq-question').forEach(q => {
+          q.addEventListener('click', () => {
+            const item = q.closest('.faq-item');
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+          });
+        });
+      }
+
+      function initReveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+          }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+          reveals.forEach(el => observer.observe(el));
+        } else { reveals.forEach(el => el.classList.add('visible')); }
+      }
+
+      const loginOverlay = document.getElementById('loginOverlay');
+      const loginTrigger = document.getElementById('ownerLoginTrigger');
+      const loginBatal = document.getElementById('loginBatal');
+      const loginSubmit = document.getElementById('loginSubmit');
+      const loginUser = document.getElementById('loginUser');
+      const loginPass = document.getElementById('loginPass');
+      const loginError = document.getElementById('loginError');
+      const dashboardPanel = document.getElementById('dashboardPanel');
+      const dashboardLogout = document.getElementById('dashboardLogout');
+
+      loginTrigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (sessionStorage.getItem('agatha_logged_in') === 'true') { openDashboard(); return; }
+        loginOverlay.classList.add('active');
+        loginError.style.display = 'none';
+        loginUser.value = '';
+        loginPass.value = '';
+      });
+
+      loginBatal.addEventListener('click', () => { loginOverlay.classList.remove('active'); });
+      loginOverlay.addEventListener('click', (e) => { if (e.target === loginOverlay) loginOverlay.classList.remove('active'); });
+
+      loginSubmit.addEventListener('click', () => {
+        if (loginUser.value.trim() === 'Salvino agatha' && loginPass.value === 'prasetya') {
+          sessionStorage.setItem('agatha_logged_in', 'true');
+          loginOverlay.classList.remove('active');
+          openDashboard();
+        } else { loginError.style.display = 'block'; }
+      });
+
+      function openDashboard() {
+        dashboardPanel.classList.add('active');
+        loadDashboardData();
+      }
+
+      dashboardLogout.addEventListener('click', () => {
+        sessionStorage.removeItem('agatha_logged_in');
+        dashboardPanel.classList.remove('active');
+      });
+
+      function loadDashboardData() {
+        document.getElementById('dashStatusSelect').value = state.status;
+        document.getElementById('dashAnnouncement').value = state.announcement || '';
+        document.getElementById('dashBestSellerSelect').value = state.bestSeller || '';
+        document.getElementById('dashPromoActive').checked = state.promoActive;
+        document.getElementById('dashPromoTitle').value = state.promoTitle || '';
+        document.getElementById('dashPromoDesc').value = state.promoDesc || '';
+        
+        if (state.promoEnd) {
+          // Format ke YYYY-MM-DDTHH:mm untuk input datetime-local
+          const d = new Date(state.promoEnd);
+          const year = d.getFullYear();
+          const month = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          const hours = String(d.getHours()).padStart(2, '0');
+          const mins = String(d.getMinutes()).padStart(2, '0');
+          document.getElementById('dashPromoEnd').value = `${year}-${month}-${day}T${hours}:${mins}`;
+        } else {
+          document.getElementById('dashPromoEnd').value = '';
+        }
+
+        renderTestimoniAdmin();
+      }
+
+      function renderTestimoniAdmin() {
+        const list = document.getElementById('dashTestiList');
+        if (!list) return;
+        list.innerHTML = '';
+        if (!state.testi || state.testi.length === 0) {
+          list.innerHTML = '<p style="color:#8a80a8; font-size:0.8rem;">Belum ada testimoni.</p>';
+          return;
+        }
+        state.testi.forEach(t => {
+          const div = document.createElement('div');
+          div.className = 'testimoni-admin-item';
+          div.innerHTML = `
+            <div><strong>${escapeHtml(t.nama)}</strong> — ${'★'.repeat(t.rating)}<br><span style="color:#a098c0;">${escapeHtml(t.ulasan)}</span></div>
+            <div style="display:flex; gap:0.4rem;">
+              <button class="btn btn-sm btn-outline edit-testi" data-id="${t.id}">Edit</button>
+              <button class="btn btn-sm btn-danger hapus-testi" data-id="${t.id}">Hapus</button>
+            </div>
+          `;
+          list.appendChild(div);
+        });
+        list.querySelectorAll('.hapus-testi').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = Number(e.target.dataset.id);
+            if (confirm('Hapus testimoni ini?')) {
+              state.testi = state.testi.filter(t => t.id !== id);
+              saveState(); renderTestimoniAdmin(); renderTestimoni();
+            }
+          });
+        });
+        list.querySelectorAll('.edit-testi').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = Number(e.target.dataset.id);
+            const t = state.testi.find(x => x.id === id);
+            if (!t) return;
+            const newNama = prompt('Nama:', t.nama);
+            if (newNama === null) return;
+            const newUlasan = prompt('Ulasan:', t.ulasan);
+            if (newUlasan === null) return;
+            const newRating = parseInt(prompt('Rating (1-5):', t.rating), 10);
+            if (isNaN(newRating) || newRating < 1 || newRating > 5) return;
+            t.nama = newNama.trim() || t.nama;
+            t.ulasan = newUlasan.trim() || t.ulasan;
+            t.rating = newRating;
+            saveState(); renderTestimoniAdmin(); renderTestimoni();
+          });
+        });
+      }
+
+      document.getElementById('dashSaveStatus').addEventListener('click', () => {
+        state.status = document.getElementById('dashStatusSelect').value;
+        state.announcement = document.getElementById('dashAnnouncement').value.trim();
+        saveState(); renderStatus(); renderPaket();
+        alert('Status pelayanan disimpan.');
+      });
+
+      document.getElementById('dashSaveBestSeller').addEventListener('click', () => {
+        state.bestSeller = document.getElementById('dashBestSellerSelect').value;
+        saveState(); renderPaket();
+        alert('Best Seller diperbarui.');
+      });
+
+      document.getElementById('dashSavePromo').addEventListener('click', () => {
+        state.promoActive = document.getElementById('dashPromoActive').checked;
+        state.promoTitle = document.getElementById('dashPromoTitle').value.trim() || 'Promo Spesial';
+        state.promoDesc = document.getElementById('dashPromoDesc').value.trim();
+        const endVal = document.getElementById('dashPromoEnd').value;
+        // Simpan sebagai ISO string agar aman di semua browser
+        state.promoEnd = endVal ? new Date(endVal).toISOString() : '';
+        saveState(); renderPromo();
+        alert('Promo disimpan.');
+      });
+
+      document.getElementById('dashTambahTesti').addEventListener('click', () => {
+        const nama = document.getElementById('dashTestiNama').value.trim();
+        const ulasan = document.getElementById('dashTestiUlasan').value.trim();
+        const rating = parseInt(document.getElementById('dashTestiRating').value, 10);
+        const tanggal = document.getElementById('dashTestiTanggal').value || new Date().toISOString().slice(0, 10);
+        if (!nama || !ulasan) { alert('Nama dan ulasan harus diisi.'); return; }
+        
+        state.testi.push({ id: Date.now(), nama, ulasan, rating, tanggal });
+        saveState(); renderTestimoniAdmin(); renderTestimoni();
+        
+        document.getElementById('dashTestiNama').value = '';
+        document.getElementById('dashTestiUlasan').value = '';
+        document.getElementById('dashTestiRating').value = '5';
+        document.getElementById('dashTestiTanggal').value = '';
+      });
+
+      function init() {
+        loadState();
+        renderPaket();
+        renderTestimoni();
+        renderStatus();
+        renderPromo();
+        initFAQ();
+        initReveal();
+
+        window.addEventListener('storage', (e) => {
+          if (e.key === STORAGE_KEY) {
+            loadState(); renderPaket(); renderTestimoni(); renderStatus(); renderPromo();
+            if (dashboardPanel.classList.contains('active')) loadDashboardData();
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else { init(); }
+
+      window.addEventListener('beforeunload', () => { if (countdownInterval) clearInterval(countdownInterval); });
+    })();
+  </script>
+</body>
+</html>
